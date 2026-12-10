@@ -1,10 +1,21 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Database App</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
 <body>
-    <h1>{{title}}</h1>
-
-    <ul>
+    <h1 >{{title}}</h1>
+    <div id="quotes">
         {{#each quotes}}
-            <li>{{this.name}}</li>
+        <div class="solo-quote" style="background-color: {{this.color}}">
+            <p>{{this.name}}</p>
+            <p>{{this.quote}}</p>
+            <p>{{this.author}}</p>
+            <p>{{this.category}}</p>
+        </div>
         {{/each}}
-    </ul>
+    </div>
+        
 </body>
+</html>

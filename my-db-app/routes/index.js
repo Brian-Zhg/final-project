@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 const Quotes = require('../models/quotes');
+var colors = ["#FAEDCB", "#C9E4DE", "#C6DEF1", "#DBCDF0", "#F2C6DE", "#F7D9C4"];
 
 router.get('/', async function (req, res, next) {
     try {

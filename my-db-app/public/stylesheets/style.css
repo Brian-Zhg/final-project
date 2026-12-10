@@ -7,3 +7,16 @@ a {
   color: #00B7FF;
 }
 
+#quotes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.solo-quote{
+  margin: 20px ;
+  width: 10vw;
+  height: 20vh;
+  border: solid 2px;
+  border-radius: 10%;
+}

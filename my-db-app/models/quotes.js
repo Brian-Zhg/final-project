@@ -6,6 +6,8 @@ const schema = new mongoose.Schema({
     quote: String,
     author: String,
     category: String,
+    color: String,
+    angle: Number,
 });
 
 module.exports = mongoose.model('Quotes', schema,'Quotes');
