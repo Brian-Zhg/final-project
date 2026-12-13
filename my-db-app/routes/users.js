@@ -6,18 +6,31 @@ router.get('/', function(req, res, next) {
   res.send('respond with a resource');
 });
 
-module.exports = router;
+var colors = ["#FAEDCB", "#C9E4DE", "#C6DEF1", "#DBCDF0", "#F2C6DE", "#F7D9C4"];
 
+const Quotes = require('../models/quotes');
 
 router.post('/', async (req, res) => {
-    // Create quote in db
-    const { name, quote, author, category, color } = req.body;
-    await Quotes.create({
-    name,
-    quote,
-    author,
-    category,
-    color,
-    angle
+    try {
+        var color = colors[Math.floor(Math.random() * colors.length)];
+        var image = Math.floor(Math.random() *5) +1;
+        const { name, quote, author, category} = req.body;
+        
+
+        await Quotes.create({
+            name,
+            quote,
+            author,
+            category,
+            color,
+            image
+        });
+
+        res.redirect('/');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error adding quote');
+    }
 });
-});
+
+module.exports = router;
