@@ -20,3 +20,18 @@ a {
   border: solid 2px;
   border-radius: 10%;
 }
+
+.tape {
+    position: absolute;
+    width: 5vw;
+    top: -1vh;
+    left: 60%;
+    transform: translateX(-50%) rotate(-5deg);
+    z-index: 1;
+}
+
+.quote-container {
+    position: relative;
+    width: 250px;
+    margin: 30px;
+}

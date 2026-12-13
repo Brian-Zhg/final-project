@@ -6,6 +6,7 @@ var logger = require('morgan');
 
 require('dotenv').config();
 const mongoose = require('mongoose');
+const { engine } = require('express-handlebars');
 
 // code from app.js...
 
@@ -25,6 +26,15 @@ var app = express();
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
+app.engine('hbs', engine({
+  extname: '.hbs',
+  defaultLayout: 'layout',
+  layoutsDir: path.join(__dirname, 'views/'),
+  helpers: {
+    eq: (a, b) => a == b
+  }
+}));
+
 app.set('view engine', 'hbs');
 app.use(logger('dev'));
 app.use(express.json());
@@ -52,5 +62,7 @@ app.use(function (err, req, res, next) {
 });
 
 module.exports = app;
+
+
 
 

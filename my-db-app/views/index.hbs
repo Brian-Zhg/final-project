@@ -1,21 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Database App</title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-</head>
 <body>
-    <h1 >{{title}}</h1>
+    <h1>{{title}}</h1>
     <div id="quotes">
         {{#each quotes}}
-        <div class="solo-quote" style="background-color: {{this.color}}">
-            <p>{{this.name}}</p>
-            <p>{{this.quote}}</p>
-            <p>{{this.author}}</p>
-            <p>{{this.category}}</p>
+        <div class="quote-container">
+            {{#if (eq this.image 1)}}
+            <img src="/images/tape1.png" alt="tape" class="tape">
+            {{/if}}
+            {{#if (eq this.image 2)}}
+            <img src="/images/tape2.png" alt="tape" class="tape">
+            {{/if}}
+            {{#if (eq this.image 3)}}
+            <img src="/images/tape3.png" alt="tape" class="tape">
+            {{/if}}
+            {{#if (eq this.image 4)}}
+            <img src="/images/tape4.png" alt="tape" class="tape">
+            {{/if}}
+            {{#if (eq this.image 5)}}
+            <img src="/images/tape5.png" alt="tape" class="tape">
+            {{/if}}
+
+            <div class="solo-quote" style="background-color: {{this.color}}">
+                <p>{{this.name}}</p>
+                <p>{{this.quote}}</p>
+                <p>{{this.author}}</p>
+                <p>{{this.category}}</p>
+            </div>
         </div>
         {{/each}}
     </div>
-        
+
 </body>
-</html>

@@ -7,3 +7,17 @@ router.get('/', function(req, res, next) {
 });
 
 module.exports = router;
+
+
+router.post('/', async (req, res) => {
+    // Create quote in db
+    const { name, quote, author, category, color } = req.body;
+    await Quotes.create({
+    name,
+    quote,
+    author,
+    category,
+    color,
+    angle
+});
+});
