@@ -13,7 +13,7 @@ const Quotes = require('../models/quotes');
 router.post('/', async (req, res) => {
     try {
         var color = colors[Math.floor(Math.random() * colors.length)];
-        var image = Math.floor(Math.random() *5) +1;
+        var image = Math.floor(Math.random() *6) +1;
         const { name, quote, author, category} = req.body;
         
 

@@ -4,26 +4,28 @@
         {{#each quotes}}
         <div class="quote-container">
             {{#if (eq this.image 1)}}
-            <img src="/images/tape1.png" alt="tape" class="tape">
+            <img src="/images/blue.png" alt="tape" class="tape">
             {{/if}}
             {{#if (eq this.image 2)}}
-            <img src="/images/tape2.png" alt="tape" class="tape">
+            <img src="/images/green.png" alt="tape" class="tape">
             {{/if}}
             {{#if (eq this.image 3)}}
-            <img src="/images/tape3.png" alt="tape" class="tape">
+            <img src="/images/purple.png" alt="tape" class="tape">
             {{/if}}
             {{#if (eq this.image 4)}}
-            <img src="/images/tape4.png" alt="tape" class="tape">
+            <img src="/images/red.png" alt="tape" class="tape">
             {{/if}}
             {{#if (eq this.image 5)}}
-            <img src="/images/tape5.png" alt="tape" class="tape">
+            <img src="/images/teal.png" alt="tape" class="tape">
+            {{/if}}
+            {{#if (eq this.image 6)}}
+            <img src="/images/red.png" alt="tape" class="tape">
             {{/if}}
 
             <div class="solo-quote" style="background-color: {{this.color}}">
-                <p>{{this.name}}</p>
-                <p>{{this.quote}}</p>
-                <p>{{this.author}}</p>
-                <p>{{this.category}}</p>
+                <p class="quote-text">{{this.quote}}</p>
+                <p class="quote-author">{{this.author}}</p>
+                <p class="quote-category">{{this.category}}</p>
             </div>
         </div>
         {{/each}}
@@ -31,9 +33,7 @@
     <div class="add-quote">
     <h2>Add a Quote</h2>
 
-    <form action="/addQuote" method="POST">
-        <input type="text" name="name" placeholder="Your name" required>
-
+    <form action="/addQuote" method="POST" class="note-form">
         <textarea name="quote" placeholder="Write your quote..." required></textarea>
 
         <input type="text" name="author" placeholder="Quote author" required>
@@ -52,6 +52,7 @@
 
         <button type="submit">Add Quote</button>
     </form>
+</div>
 </div>
 
 </body>
