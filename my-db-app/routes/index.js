@@ -52,4 +52,36 @@ router.get('/authors', async (req, res) => {
     }
 });
 
+router.post('/like/:id', async (req, res) => {
+    try {
+        const quote = await Quotes.findByIdAndUpdate(
+            req.params.id,
+            { $inc: { likes: 1 } },
+            { returnDocument: 'after' }
+        );
+
+        res.json({ likes: quote.likes });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error updating likes');
+    }
+});
+
+router.post('/unlike/:id', async (req, res) => {
+    try {
+        const quote = await Quotes.findByIdAndUpdate(
+            req.params.id,
+            { $inc: { likes: -1 } },
+            { returnDocument: 'after' }
+        );
+        
+        res.json({ likes: quote.likes });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error updating likes');
+    }
+});
+
+
 module.exports = router;

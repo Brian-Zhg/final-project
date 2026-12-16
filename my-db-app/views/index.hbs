@@ -1,6 +1,7 @@
 <body>
     <div class="typewriter">
         <h1>Quotes That Stuck</h1>
+        <h3 id="blurb">Share the one liners that you hold close to your heart.</h2>
     </div>
 
 
@@ -27,7 +28,7 @@
 
     <div id="quotes">
         {{#each quotes}}
-        <div class="quote-container">
+        <div class="quote-container" data-id="{{_id}}">
             {{#if (eq this.image 1)}}
             <img src="/images/blue.png" alt="tape" class="tape">
             {{/if}}
@@ -51,6 +52,8 @@
                 <p class="quote-text">{{this.quote}}</p>
                 <p class="quote-author">{{this.author}}</p>
                 <p class="quote-category">{{this.category}}</p>
+                <img class="heart" src="/images/heartpin.png">
+                <div class="dot"></div>
                 <div class="likes-container">
                 <p class="num-likes">{{this.likes}}</p>
                 <img src="/images/whitepin.png">

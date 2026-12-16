@@ -6,24 +6,26 @@
 
 ## Project Overview
 
-- Briefly describe the project and its purpose.
+- I live for one-liners that make you re-evaluate the way you live your life, so I decided to create a platform where people could share the one liners that were impactful to them.
 
 ## Endpoints
 
-- List all the endpoints of the API in this project with a brief description of what each endpoint does.
+- A few get endpoints including the general get which gets all of the entries from the database, a filtered get which filters via both author of quotes as well as the category.
+- Post endpoints including, posting the actual entry as well as posting the likes both adding and subtracting a like.
 
 ## Technologies Used
 
 - List the technologies and tools used in the project:
     - **Languages**: HTML, CSS, JavaScript
-    - **Libraries**: (e.g., GSAP for animations)
-    - **Other**: Figma for design, Adobe Illustrator for illustrations, OpenAI for A.I. generated assets, etc.
-
+    - **Libraries**: helper function in hbs for comparison 
+    - **Database**: MongoDB
 ## Credits
 
-- List any third-party assets used in the project (e.g., sound effects, images, fonts) and provide proper attribution.
-- Acknowledge any resources, tutorials, or references you used to help complete the project.
+- Images from google photos
+- Typing animation code snippets
 
 ## Future Enhancements
 
-- List any features you would’ve liked to add if given more time
+- Maybe an animation of someone physically moving the note from the bottom to the board
+- More filtering options
+- Cookies enabled to keep track of whether or not the user had already liked the quote previously 
