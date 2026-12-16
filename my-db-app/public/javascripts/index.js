@@ -18,3 +18,31 @@ searchInput.addEventListener("input", async () => {
         suggestions.appendChild(option);
     });
 });
+
+const quotes = document.querySelectorAll('.likes-container');
+
+quotes.forEach(quote => {
+    const pin = quote.querySelector('.likes-container img');
+    let isLiked = false;
+    quote.addEventListener('mouseenter', () => {
+        if (!isLiked) {
+            pin.src = '/images/blackpin.png';
+        }
+    });
+
+    quote.addEventListener('mouseleave', () => {
+        if (!isLiked) {
+            pin.src = '/images/whitepin.png';
+        }
+    });
+
+    quote.addEventListener('click', () => {
+        isLiked = !isLiked;
+
+        if (isLiked) {
+            pin.src = '/images/blackpin.png';
+        } else {
+            pin.src = '/images/whitepin.png';
+        }
+    });
+});

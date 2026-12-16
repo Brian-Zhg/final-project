@@ -14,6 +14,7 @@ router.post('/', async (req, res) => {
     try {
         var color = colors[Math.floor(Math.random() * colors.length)];
         var image = Math.floor(Math.random() *6) +1;
+        var likes = 0;
         const { name, quote, author, category} = req.body;
         
 
@@ -23,7 +24,8 @@ router.post('/', async (req, res) => {
             author,
             category,
             color,
-            image
+            image,
+            likes
         });
 
         res.redirect('/');

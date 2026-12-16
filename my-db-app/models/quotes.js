@@ -6,7 +6,6 @@ const schema = new mongoose.Schema({
     author: String,
     category: String,
     color: String,
-    angle: Number,
     image: Number,
     likes: Number,
 });
