@@ -1,5 +1,30 @@
 <body>
-    <h1>{{title}}</h1>
+    <div class="typewriter">
+        <h1>Quotes That Stuck</h1>
+    </div>
+
+
+    <form action="/" method="GET">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Friendship">Friendship</option>
+            <option value="Humor">Humor</option>
+            <option value="Life">Life</option>
+            <option value="Love">Love</option>
+            <option value="Motivation">Motivation</option>
+            <option value="Personal Growth">Personal Growth</option>
+            <option value="Philosophy">Philosophy</option>
+            <option value="Wisdom">Wisdom</option>
+        </select>
+        <div class="autocomplete">
+            <input name="author" type="text" id="authorSearch" placeholder="Search authors..." autocomplete="off"
+                role="combobox" aria-expanded="false" aria-controls="authorSuggestions" aria-autocomplete="list">
+            <ul id="authorSuggestions" role="listbox" hidden></ul>
+        </div>
+        <button type="submit">Filter</button>
+    </form>
+
+
     <div id="quotes">
         {{#each quotes}}
         <div class="quote-container">
@@ -31,28 +56,28 @@
         {{/each}}
     </div>
     <div class="add-quote">
-    <h2>Add a Quote</h2>
+        <h2>Add a Quote</h2>
 
-    <form action="/addQuote" method="POST" class="note-form">
-        <textarea name="quote" placeholder="Write your quote..." required></textarea>
+        <form action="/addQuote" method="POST" class="note-form">
+            <textarea name="quote" placeholder="Write your quote..." required></textarea>
 
-        <input type="text" name="author" placeholder="Quote author" required>
+            <input type="text" name="author" placeholder="Quote author" required>
 
-        <select name="category" required>
-            <option value="" disabled selected>Select a category</option>
-            <option value="Motivation">Motivation</option>
-            <option value="Life">Life</option>
-            <option value="Love">Love</option>
-            <option value="Friendship">Friendship</option>
-            <option value="Wisdom">Wisdom</option>
-            <option value="Philosophy">Philosophy</option>
-            <option value="Humor">Humor</option>
-            <option value="Personal Growth">Personal Growth</option>
-        </select>
+            <select name="category" required>
+                <option value="" disabled selected>Select a category</option>
+                <option value="Friendship">Friendship</option>
+                <option value="Humor">Humor</option>
+                <option value="Life">Life</option>
+                <option value="Love">Love</option>
+                <option value="Motivation">Motivation</option>
+                <option value="Personal Growth">Personal Growth</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Wisdom">Wisdom</option>
+            </select>
 
-        <button type="submit">Add Quote</button>
-    </form>
-</div>
-</div>
+            <button type="submit">Add Quote</button>
+        </form>
+    </div>
+    </div>
 
 </body>

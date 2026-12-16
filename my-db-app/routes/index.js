@@ -3,14 +3,26 @@ var router = express.Router();
 
 const Quotes = require('../models/quotes');
 
-var categories = ["Motivation", "Life", "Love", "Friendship", "Wisdom", "Philosophy", "Humor", "Personal Growth"];
 
 router.get('/', async function (req, res, next) {
     try {
-        const data = await Quotes.find().lean();
+        const { category, author } = req.query;
 
-        console.log(data);
-        console.log(data.length);
+        const filter = [];
+
+        if (category) filter.push({ category });
+
+        if (author) {
+            filter.push({
+                author: { $regex: author, $options: 'i' }
+            });
+        }
+
+        const data = await Quotes.find(
+            filter.length ? { $and: filter } : {}
+        )
+        .sort({ _id: -1 })
+        .lean();
 
         res.render('index', {
             title: 'Quotes',
@@ -22,7 +34,22 @@ router.get('/', async function (req, res, next) {
         res.send('Something went wrong');
     }
 });
+router.get('/authors', async (req, res) => {
+    try {
+        const search = req.query.search;
 
+        if (!search) {
+            return res.json([]);
+        }
 
+        const authors = await Quotes.distinct("author", {
+            author: { $regex: search, $options: "i" }
+        });
+
+        res.json(authors);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 module.exports = router;
