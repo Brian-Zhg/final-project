@@ -2,7 +2,7 @@
 
 ## Live Demo
 
-- Include a link to the live version of the project hosted on Render.
+- https://final-project-alpha-navy.vercel.app/
 
 ## Project Overview
 
@@ -10,7 +10,7 @@
 
 ## Endpoints
 
-- A few get endpoints including the general get which gets all of the entries from the database, a filtered get which filters via both author of quotes as well as the category.
+- A few get endpoints including the general get which gets all of the entries from the database, a filtered get which filters via both author of quotes as well as the category
 - Post endpoints including, posting the actual entry as well as posting the likes both adding and subtracting a like.
 
 ## Technologies Used
